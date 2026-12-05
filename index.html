@@ -1,229 +1,918 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <title>Medicina - Austral</title>
-  <style>
-    body {
-      font-family: "Segoe UI", sans-serif;
-      background-color: #f9f9fc;
-      margin: 20px;
-      color: #333;
-    }
-    h1 {
-      text-align: center;
-      margin-bottom: 30px;
-      color: #2a5d84;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicina Austral</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --background: #f7f7fb;
+    --white: #ffffff;
+    --text: #343449;
+    --muted: #85859b;
+    --primary: #8585bd;
+    --primary-light: #eeeeFA;
+    --green: #b8ddc5;
+    --green-dark: #397a55;
+    --green-light: #eff8f1;
+    --pink: #f5dce6;
+    --blue: #dceafa;
+    --yellow: #f8edcf;
+    --purple: #e9e0f5;
+    --locked: #eeeeF2;
+    --border: #e9e8f0;
+    --shadow: 0 4px 15px rgba(50, 50, 80, .055);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 42px 20px 28px;
+    background: linear-gradient(135deg, #eeeafa, #f9eaf0, #e9f3fa);
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 39px);
+    margin: 0 0 8px;
+    color: #505078;
+}
+
+header p {
+    color: #77778e;
+    margin: 0;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1800px;
+    margin: auto;
+    padding: 24px;
+}
+
+/* PROGRESO GENERAL */
+
+.progress-panel {
+    background: white;
+    border-radius: 18px;
+    padding: 23px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.progress-top h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.percentage {
+    font-size: 28px;
+    font-weight: 800;
+    color: #7777ad;
+}
+
+.progress-track {
+    height: 12px;
+    background: #eeeeF5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 14px 0 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #b7a9db, #a8d7bb);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.year-progress {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.year-stat {
+    background: #faf9fc;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.year-stat strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.year-stat span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* BOTONES Y LEYENDA */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #77778a;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 4px;
+}
+
+.reset-button {
+    background: white;
+    border: 1px solid var(--border);
+    color: #77778a;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.reset-button:hover {
+    background: #fff0f0;
+    color: #c46b78;
+}
+
+/* MALLA */
+
+.grid-wrapper {
+    overflow-x: auto;
+    padding-bottom: 15px;
+}
+
+.curriculum {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(235px, 1fr));
+    gap: 15px;
+    min-width: 1530px;
+    align-items: start;
+}
+
+.year-column {
+    background: rgba(255,255,255,.75);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 12px;
+    min-height: 200px;
+}
+
+.year-heading {
+    padding: 14px 8px;
+    border-radius: 12px;
+    margin-bottom: 13px;
+    text-align: center;
+}
+
+.year-heading h2 {
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+
+.year-heading p {
+    font-size: 10px;
+    margin: 0;
+    opacity: .75;
+}
+
+.year-1 .year-heading { background: var(--pink); }
+.year-2 .year-heading { background: var(--blue); }
+.year-3 .year-heading { background: var(--purple); }
+.year-4 .year-heading { background: var(--yellow); }
+.year-5 .year-heading { background: #dcefe9; }
+.year-6 .year-heading { background: #f3e1d7; }
+
+/* MATERIAS */
+
+.course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.course {
+    position: relative;
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 12px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    min-height: 58px;
+    cursor: pointer;
+    transition: transform .18s, box-shadow .18s, background .18s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+}
+
+.course:not(.locked):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.course.available {
+    background: white;
+    border-color: #e8e6f0;
+    color: #505068;
+}
+
+.course.available:nth-child(4n+1) {
+    background: #f7f3fb;
+}
+
+.course.available:nth-child(4n+2) {
+    background: #f1f6fb;
+}
+
+.course.available:nth-child(4n+3) {
+    background: #fdf4f5;
+}
+
+.course.available:nth-child(4n+4) {
+    background: #f2f8f2;
+}
+
+.course.approved {
+    background: var(--green-light) !important;
+    border: 1px solid var(--green);
+    color: var(--green-dark);
+}
+
+.course.locked {
+    background: var(--locked);
+    color: #a1a1ae;
+    border-color: #e7e7ec;
+    cursor: not-allowed;
+}
+
+.course-name {
+    flex: 1;
+}
+
+.course-icon {
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.course.locked .course-icon {
+    opacity: .7;
+}
+
+/* TOOLTIP */
+
+.course[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 5px;
+    width: 220px;
+    max-width: 90vw;
+    background: #45455c;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    z-index: 20;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    pointer-events: none;
+}
+
+.course[data-tooltip]:hover::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 17px;
+    border: 6px solid transparent;
+    border-top-color: #45455c;
+    z-index: 21;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 11px;
+    color: #9999aa;
+}
+
+@media(max-width: 850px) {
     .container {
-      display: flex;
-      gap: 15px;
-      overflow-x: auto;
+        padding: 14px;
     }
-    .year {
-      flex: 1;
-      min-width: 250px;
-      background: #ffffff;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-      padding: 15px;
+
+    .year-progress {
+        grid-template-columns: repeat(3, 1fr);
     }
-    .year h2 {
-      font-size: 1.2em;
-      text-align: center;
-      margin-bottom: 15px;
-      color: #2a5d84;
+
+    .progress-panel {
+        padding: 17px;
     }
-    .subject {
-      margin: 5px 0;
-      padding: 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      background: #e0ecf4;
-      transition: background 0.2s;
-      position: relative;
-    }
-    .subject.approved {
-      background: #b5e7a0;
-      text-decoration: line-through;
-    }
-    .subject.locked {
-      background: #ddd;
-      cursor: not-allowed;
-    }
-    .subject:hover:not(.locked):not(.approved) {
-      background: #c7dfee;
-    }
-    .tooltip {
-      position: absolute;
-      background: #333;
-      color: #fff;
-      padding: 5px;
-      border-radius: 4px;
-      font-size: 0.8em;
-      display: none;
-      top: 50%;
-      left: 105%;
-      white-space: pre-wrap;
-      transform: translateY(-50%);
-      z-index: 10;
-      max-width: 200px;
-    }
-    .subject.locked:hover .tooltip {
-      display: block;
-    }
-    .progress {
-      text-align: center;
-      margin-top: 20px;
-      font-weight: bold;
-      color: #2a5d84;
-      font-size: 1.1em;
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <h1>🧠 Medicina - Universidad Austral</h1>
-  <div class="container" id="malla"></div>
-  <div class="progress" id="progress">Progreso: 0 / 52 materias aprobadas (0%)</div>
 
-  <script>
-    const subjects = [
-      { id: 1, name: "Anatomía 1", year: 1 },
-      { id: 2, name: "Citología e Histología General", year: 1 },
-      { id: 3, name: "Bioquímica 1", year: 1 },
-      { id: 4, name: "Anatomía 2", year: 1 },
-      { id: 5, name: "Histología Especial", year: 1, req: [2] },
-      { id: 6, name: "Bioquímica 2", year: 1, req: [3] },
-      { id: 7, name: "Antropología", year: 1 },
-      { id: 8, name: "Teología 1", year: 1 },
-      { id: 9, name: "Relación Médico Paciente 1", year: 1 },
+<header>
+    <h1>🧠Medicina · Universidad Austral</h1>
+    <p>Mi recorrido académico · Malla curricular interactiva</p>
+</header>
 
-      { id: 10, name: "Fisiología 1", year: 2, req: [1,2,3,4,5,6], min: [1, 3] },
-      { id: 11, name: "Inmunología", year: 2, req: [6], min: [1, 3] },
-      { id: 12, name: "Medicina Celular y Molecular", year: 2, req: [2,3,5,6], min: [1, 3] },
-      { id: 13, name: "Microbiología", year: 2, min: [1, 3] },
-      { id: 14, name: "Ética", year: 2, req: [7, 8], min: [1, 3] },
-      { id: 15, name: "Bioestadística", year: 2, min: [1, 3] },
-      { id: 16, name: "Fisiología 2", year: 2, req: [10], min: [1, 3] },
-      { id: 17, name: "Psicología", year: 2, min: [1, 3] },
-      { id: 18, name: "Relación Médico Paciente 2", year: 2, req: [9], min: [1, 3] },
+<div class="container">
 
-      { id: 19, name: "Fisiopatología", year: 3, req: [11,16], allprev: [1,10] },
-      { id: 20, name: "Farmacología 1", year: 3, req: [11,16], allprev: [1,10] },
-      { id: 21, name: "Epidemiología", year: 3, allprev: [1,10] },
-      { id: 22, name: "Teología 2", year: 3, req: [14], allprev: [1,10] },
-      { id: 23, name: "Anatomía Patológica", year: 3, req: [11,16], allprev: [1,10] },
-      { id: 24, name: "Genética", year: 3, req: [12], allprev: [1,10] },
-      { id: 999, name: "Optativas", year: 3 },
+    <section class="progress-panel">
+        <div class="progress-top">
+            <h2>Progreso de mi carrera 🎓</h2>
+            <div class="percentage" id="percentage">0%</div>
+        </div>
 
-      { id: 25, name: "Diagnóstico por Imágenes", year: 4, allprev: [2,3] },
-      { id: 26, name: "Medicina Interna 1", year: 4, allprev: [2,3] },
-      { id: 27, name: "Cirugía", year: 4, req: [26], allprev: [2,3] },
-      { id: 28, name: "Otorrinolaringología", year: 4, allprev: [2,3] },
-      { id: 29, name: "Metodología de la Investigación", year: 4, allprev: [2,3] },
-      { id: 30, name: "Cuestiones de Bioética", year: 4, req: [22], allprev: [2,3] },
-      { id: 31, name: "Medicina Interna 2", year: 4, req: [26], allprev: [2,3] },
-      { id: 32, name: "Toxicología", year: 4, allprev: [2,3] },
-      { id: 33, name: "Urología", year: 4, req: [26], allprev: [2,3] },
-      { id: 34, name: "Farmacología 2", year: 4, req: [20], allprev: [2,3] },
-      { id: 35, name: "Nutrición", year: 4, allprev: [2,3] },
-      { id: 998, name: "Optativas", year: 4 },
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
 
-      { id: 36, name: "Medicina Interna 3", year: 5, req: [31] },
-      { id: 37, name: "Pediatría", year: 5 },
-      { id: 38, name: "Ginecología", year: 5 },
-      { id: 39, name: "Enfermedades Infecciosas", year: 5 },
-      { id: 40, name: "Traumatología", year: 5 },
-      { id: 41, name: "Obstetricia", year: 5 },
-      { id: 42, name: "Medicina Legal y Deontología Médica", year: 5 },
-      { id: 43, name: "Psiquiatría", year: 5 },
-      { id: 44, name: "Neurología", year: 5 },
-      { id: 45, name: "Atención Primaria de la Salud", year: 5 },
-      { id: 46, name: "Oftalmología", year: 5 },
-      { id: 47, name: "Dermatología", year: 5 },
-      { id: 48, name: "Gestión y Economía de la Salud", year: 5 },
-      { id: 49, name: "Salud Pública", year: 5 },
-      { id: 50, name: "Medicina Crítica", year: 5 },
-      { id: 997, name: "Optativas", year: 5 },
+        <div class="progress-info">
+            <span id="completedText">0 materias aprobadas</span>
+            <span id="remainingText">0 materias pendientes</span>
+        </div>
 
-      { id: 51, name: "Internado Rotatorio", year: 6, allprev: [4,5] },
-      { id: 52, name: "Seminarios de Bioética", year: 6 },
-      { id: 996, name: "Optativas", year: 6 },
-    ];
+        <div class="year-progress" id="yearProgress"></div>
+    </section>
 
-    const total = subjects.filter(s => s.id < 996).length;
-    const approved = new Set(JSON.parse(localStorage.getItem("approved") || "[]"));
+    <div class="toolbar">
+        <div class="legend">
+            <div class="legend-item">
+                <span class="dot" style="background:#b8ddc5"></span>
+                Aprobada
+            </div>
+            <div class="legend-item">
+                <span class="dot" style="background:#ffffff;border:1px solid #ddd"></span>
+                Disponible
+            </div>
+            <div class="legend-item">
+                <span class="dot" style="background:#eeeeF2"></span>
+                Bloqueada
+            </div>
+        </div>
 
-    function render() {
-      const container = document.getElementById("malla");
-      container.innerHTML = "";
-      const years = [...new Set(subjects.map(s => s.year))].sort();
-      const approvedCount = Array.from(approved).length;
-      document.getElementById("progress").textContent = `Progreso: ${approvedCount} / ${total} materias aprobadas (${((approvedCount / total) * 100).toFixed(1)}%)`;
+        <button class="reset-button" onclick="resetProgress()">
+            ↻ Reiniciar progreso
+        </button>
+    </div>
 
-      years.forEach(y => {
-        const column = document.createElement("div");
-        column.className = "year";
-        column.innerHTML = `<h2>Año ${y}</h2>`;
-        subjects.filter(s => s.year === y).forEach(subj => {
-          const div = document.createElement("div");
-          div.className = "subject";
-          div.textContent = subj.name;
-          div.dataset.id = subj.id;
-          let locked = false;
-          let missing = [];
+    <div class="grid-wrapper">
+        <main class="curriculum" id="curriculum"></main>
+    </div>
 
-          if (subj.req && !subj.req.every(r => approved.has(r))) {
-            locked = true;
-            missing = subj.req.filter(r => !approved.has(r));
-          }
+</div>
 
-          if (!locked && subj.min) {
-            const yearSubs = subjects.filter(s => s.year === 1).map(s => s.id);
-            const approvedFirst = yearSubs.filter(id => approved.has(id)).length;
-            if (approvedFirst < subj.min[1]) {
-              locked = true;
-              missing.push(`al menos ${subj.min[1]} materias de 1º`);
+<footer>
+    Tu esfuerzo de hoy construye la médica que serás mañana 💜
+    <br><br>
+    El progreso se guarda automáticamente en este navegador.
+</footer>
+
+<script>
+
+// =====================================================
+// CONFIGURACIÓN DE LA MALLA CURRICULAR
+// =====================================================
+
+const curriculumData = [
+
+{
+    year: 1,
+    courses: [
+        {name:"Anatomía"},
+        {name:"Citología e Histología General"},
+        {name:"Bioquímica 1"},
+        {name:"Anatomía 2"},
+        {name:"Histología Especial", req:["Citología e Histología General"]},
+        {name:"Bioquímica 2", req:["Bioquímica 1"]},
+        {name:"Antropología"},
+        {name:"Teología 1"},
+        {name:"Relación Médico Paciente 1"}
+    ]
+},
+
+{
+    year: 2,
+    courses: [
+        {
+            name:"Fisiología",
+            req:[
+                "Anatomía",
+                "Citología e Histología General",
+                "Bioquímica 1",
+                "Anatomía 2",
+                "Histología Especial",
+                "Bioquímica 2"
+            ]
+        },
+        {name:"Inmunología", req:["Bioquímica 2"]},
+        {
+            name:"Medicina Celular y Molecular",
+            req:[
+                "Citología e Histología General",
+                "Bioquímica 1",
+                "Histología Especial",
+                "Bioquímica 2"
+            ]
+        },
+        {name:"Microbiología", minFirstYear:3},
+        {name:"Ética", req:["Antropología","Teología 1"]},
+        {name:"Bioestadística", minFirstYear:3},
+        {name:"Fisiología 2", req:["Fisiología"]},
+        {name:"Psicología", minFirstYear:3},
+        {name:"Relación Médico Paciente 2", req:["Relación Médico Paciente 1"]}
+    ]
+},
+
+{
+    year: 3,
+    courses: [
+        {name:"Fisiopatología", req:["Inmunología","Fisiología 2"]},
+        {name:"Farmacología 1", req:["Inmunología","Fisiología 2"]},
+        {
+            name:"Epidemiología",
+            allYears:[1],
+            req:["Fisiología"]
+        },
+        {name:"Teología 2", req:["Ética","Fisiología"]},
+        {name:"Anatomía Patológica", req:["Inmunología","Fisiología 2"]},
+        {name:"Genética", req:["Medicina Celular y Molecular","Fisiología"]},
+        {name:"Optativas"}
+    ]
+},
+
+{
+    year: 4,
+    courses: [
+        {name:"Diagnóstico por Imágenes", allYears:[1,2,3]},
+        {name:"Medicina Interna 1", allYears:[1,2,3]},
+        {name:"Cirugía", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Otorrinolaringología", allYears:[1,2,3]},
+        {name:"Metodología de la Investigación", allYears:[1,2,3]},
+        {name:"Cuestiones de Bioética", allYears:[1,2,3], req:["Teología 2"]},
+        {name:"Medicina Interna 2", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Toxicología", allYears:[1,2,3]},
+        {name:"Urología", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Farmacología 2", allYears:[1,2,3], req:["Farmacología 1"]},
+        {name:"Nutrición", allYears:[1,2,3]},
+        {name:"Optativas", allYears:[1,2,3]}
+    ]
+},
+
+{
+    year: 5,
+    courses: [
+        {name:"Medicina Interna 3", allYears:[1,2,3], req:["Medicina Interna 2","Medicina Interna 1"]},
+        {name:"Pediatría", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Ginecología", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Enfermedades Infecciosas", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Traumatología", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Obstetricia", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Medicina Legal y Deontología Médica", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Psiquiatría", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Neurología", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Atención Primaria de la Salud", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Oftalmología", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Dermatología", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Gestión y Economía de la Salud", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Salud Pública", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Medicina Crítica", allYears:[1,2,3], req:["Medicina Interna 1"]},
+        {name:"Optativas", allYears:[1,2,3], req:["Medicina Interna 1"]}
+    ]
+},
+
+{
+    year: 6,
+    courses: [
+        {name:"Internado Rotatorio", allYears:[4,5]},
+        {name:"Seminarios de Bioética", allYears:[4,5]},
+        {name:"Optativas", allYears:[4,5]}
+    ]
+}
+
+];
+
+// =====================================================
+// GENERAR IDENTIFICADORES ÚNICOS
+// =====================================================
+
+const courses = [];
+const coursesByYear = {};
+
+curriculumData.forEach(group => {
+    coursesByYear[group.year] = [];
+
+    group.courses.forEach((course,index) => {
+
+        const item = {
+            ...course,
+            id: `y${group.year}_c${index}`,
+            year: group.year
+        };
+
+        courses.push(item);
+        coursesByYear[group.year].push(item);
+    });
+});
+
+const courseById = Object.fromEntries(
+    courses.map(course => [course.id,course])
+);
+
+// Buscar una materia por nombre.
+// Se utiliza el nombre exacto y se resuelven las
+// correlatividades repetidas dentro del año correspondiente.
+
+function findCourse(name, beforeYear) {
+
+    if(name === "Anatomía 1") name = "Anatomía";
+    if(name === "Fisiología 1") name = "Fisiología";
+
+    const matches = courses.filter(course => course.name === name);
+
+    return matches.find(course => course.year < beforeYear)
+        || matches.find(course => course.year === beforeYear)
+        || matches[0];
+}
+
+// =====================================================
+// GUARDAR Y RECUPERAR PROGRESO
+// =====================================================
+
+const STORAGE_KEY = "medicinaAustralProgress_v1";
+
+let approved = {};
+
+try {
+    approved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+} catch(error) {
+    approved = {};
+}
+
+function saveProgress() {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(approved));
+}
+
+// =====================================================
+// CALCULAR CORRELATIVIDADES
+// =====================================================
+
+function getRequirements(course) {
+
+    let requirements = [];
+
+    // Correlatividades individuales
+
+    if(course.req) {
+        course.req.forEach(name => {
+            const dependency = findCourse(name,course.year);
+
+            if(dependency) {
+                requirements.push(dependency.id);
             }
-          }
-
-          if (!locked && subj.allprev) {
-            const requiredYears = subj.allprev.map(yr => subjects.filter(s => s.year === yr).map(s => s.id)).flat();
-            if (!requiredYears.every(id => approved.has(id))) {
-              locked = true;
-              missing.push(`todas las materias de año(s) ${subj.allprev.join(", ")}`);
-            }
-          }
-
-          if (approved.has(subj.id)) div.classList.add("approved");
-          else if (locked) {
-            div.classList.add("locked");
-            const tooltip = document.createElement("div");
-            tooltip.className = "tooltip";
-            tooltip.textContent = "Falta aprobar:\n" + missing.map(id => {
-              if (typeof id === "string") return id;
-              const name = subjects.find(s => s.id === id)?.name || `ID ${id}`;
-              return `• ${name}`;
-            }).join("\n");
-            div.appendChild(tooltip);
-          }
-
-          div.addEventListener("click", () => {
-            if (div.classList.contains("locked")) return;
-            const sid = subj.id;
-            if (approved.has(sid)) approved.delete(sid);
-            else approved.add(sid);
-            localStorage.setItem("approved", JSON.stringify([...approved]));
-            render();
-          });
-
-          column.appendChild(div);
         });
-        container.appendChild(column);
-      });
     }
 
-    render();
-  </script>
+    // Todas las materias de determinados años
+
+    if(course.allYears) {
+        course.allYears.forEach(year => {
+            requirements.push(
+                ...coursesByYear[year].map(c => c.id)
+            );
+        });
+    }
+
+    return [...new Set(requirements)];
+}
+
+function getMissing(course) {
+
+    const missing = [];
+
+    // Materias individuales y años completos
+
+    getRequirements(course).forEach(id => {
+        if(!approved[id]) {
+            missing.push(courseById[id].name);
+        }
+    });
+
+    // Al menos tres materias del primer año
+
+    if(course.minFirstYear) {
+
+        const firstYearApproved = coursesByYear[1]
+            .filter(c => approved[c.id]).length;
+
+        if(firstYearApproved < course.minFirstYear) {
+
+            const remaining = course.minFirstYear - firstYearApproved;
+
+            missing.push(
+                `Al menos ${course.minFirstYear} materias de 1er año (faltan ${remaining})`
+            );
+        }
+    }
+
+    return [...new Set(missing)];
+}
+
+function isUnlocked(course) {
+    return getMissing(course).length === 0;
+}
+
+// =====================================================
+// DIBUJAR LA MALLA
+// =====================================================
+
+function renderCurriculum() {
+
+    const container = document.getElementById("curriculum");
+
+    container.innerHTML = "";
+
+    curriculumData.forEach(group => {
+
+        const column = document.createElement("section");
+
+        column.className = `year-column year-${group.year}`;
+
+        const heading = document.createElement("div");
+        heading.className = "year-heading";
+
+        heading.innerHTML = `
+            <h2>${group.year}° Año</h2>
+            <p>${group.courses.length} materias</p>
+        `;
+
+        const list = document.createElement("div");
+        list.className = "course-list";
+
+        group.courses.forEach(courseData => {
+
+            const course = courses.find(c => c.id ===
+                `y${group.year}_c${group.courses.indexOf(courseData)}`);
+
+            const missing = getMissing(course);
+            const done = !!approved[course.id];
+            const unlocked = missing.length === 0;
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "course";
+
+            if(done) {
+                button.classList.add("approved");
+            } else if(!unlocked) {
+                button.classList.add("locked");
+            } else {
+                button.classList.add("available");
+            }
+
+            button.setAttribute("aria-pressed",String(done));
+            button.setAttribute("aria-disabled",String(!unlocked && !done));
+
+            if(!unlocked && !done) {
+
+                const tooltipText = "Te falta aprobar: " + missing.join(", ");
+
+                button.dataset.tooltip = tooltipText;
+                button.title = tooltipText;
+
+            } else if(done) {
+
+                button.title = "Materia aprobada. Hacé clic para desmarcarla.";
+
+            } else {
+
+                button.title = "Materia disponible. Hacé clic para aprobarla.";
+
+            }
+
+            button.innerHTML = `
+                <span class="course-name">${course.name}</span>
+                <span class="course-icon">
+                    ${done ? "✓" : (!unlocked ? "🔒" : "○")}
+                </span>
+            `;
+
+            button.addEventListener("click",() => toggleCourse(course.id));
+
+            list.appendChild(button);
+
+        });
+
+        column.appendChild(heading);
+        column.appendChild(list);
+
+        container.appendChild(column);
+
+    });
+
+    updateProgress();
+}
+
+// =====================================================
+// MARCAR / DESMARCAR MATERIAS
+// =====================================================
+
+function toggleCourse(id) {
+
+    const course = courseById[id];
+
+    if(!course) return;
+
+    // Si ya está aprobada, permitir desmarcarla.
+    if(approved[id]) {
+
+        delete approved[id];
+
+        // Revisar materias posteriores que hayan perdido
+        // sus correlatividades. Se desmarcan automáticamente.
+
+        let changed = true;
+
+        while(changed) {
+
+            changed = false;
+
+            courses.forEach(c => {
+
+                if(approved[c.id] && !isUnlocked(c)) {
+
+                    delete approved[c.id];
+                    changed = true;
+
+                }
+
+            });
+
+        }
+
+        saveProgress();
+        renderCurriculum();
+
+        return;
+    }
+
+    // No permitir aprobar una materia bloqueada.
+
+    if(!isUnlocked(course)) return;
+
+    approved[id] = true;
+
+    saveProgress();
+    renderCurriculum();
+}
+
+// =====================================================
+// PORCENTAJE DE CARRERA Y PROGRESO POR AÑO
+// =====================================================
+
+function updateProgress() {
+
+    const total = courses.length;
+
+    const completed = courses.filter(c => approved[c.id]).length;
+
+    const percentage = Math.round((completed / total) * 100);
+
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("completedText").textContent =
+        `${completed} de ${total} materias aprobadas`;
+
+    document.getElementById("remainingText").textContent =
+        `${total - completed} materias pendientes`;
+
+    const yearContainer = document.getElementById("yearProgress");
+
+    yearContainer.innerHTML = "";
+
+    curriculumData.forEach(group => {
+
+        const yearCourses = coursesByYear[group.year];
+
+        const done = yearCourses.filter(c => approved[c.id]).length;
+
+        const percent = Math.round(
+            (done / yearCourses.length) * 100
+        );
+
+        const stat = document.createElement("div");
+
+        stat.className = "year-stat";
+
+        stat.innerHTML = `
+            <strong>${group.year}° Año</strong>
+            <span>${done}/${yearCourses.length} · ${percent}%</span>
+        `;
+
+        yearContainer.appendChild(stat);
+
+    });
+}
+
+// =====================================================
+// REINICIAR TODO
+// =====================================================
+
+function resetProgress() {
+
+    const confirmReset = confirm(
+        "¿Estás segura de que querés borrar todo tu progreso? Esta acción no se puede deshacer."
+    );
+
+    if(!confirmReset) return;
+
+    approved = {};
+
+    saveProgress();
+    renderCurriculum();
+}
+
+// =====================================================
+// INICIALIZAR
+// =====================================================
+
+renderCurriculum();
+
+</script>
+
 </body>
 </html>
